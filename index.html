@@ -12,6 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap"
     rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <script>
@@ -279,6 +280,85 @@
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
+
+    /* ===== PILIHAN BAHASA & TAMPILAN ARAB (RTL) ===== */
+    .lang-switch {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .lang-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn[data-lang="ar"] {
+      font-family: 'Noto Naskh Arabic', 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .lang-btn.active {
+      background: #fff;
+      color: #1e3a8a;
+    }
+
+    html[lang="ar"] {
+      font-size: 106%;
+    }
+
+    html[lang="ar"] body {
+      font-family: 'Noto Naskh Arabic', 'DM Sans', sans-serif;
+    }
+
+    html[lang="ar"] .font-heading {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+    }
+
+    /* Huruf Arab bersambung: jarak antarhuruf harus nol */
+    html[lang="ar"] * {
+      letter-spacing: 0 !important;
+    }
+
+    [dir="rtl"] .text-right {
+      text-align: left;
+    }
+
+    [dir="rtl"] table.text-left {
+      text-align: right;
+    }
+
+    [dir="rtl"] table .pr-4 {
+      padding-right: 0;
+      padding-left: 1rem;
+    }
+
+    [dir="rtl"] table .pl-4 {
+      padding-left: 0;
+      padding-right: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      [dir="rtl"] .toast {
+        right: auto;
+        left: 24px;
+      }
+    }
   </style>
 </head>
 
@@ -298,9 +378,14 @@
           </div>
           <div>
             <span class="text-white font-bold text-sm block leading-tight">RAMADANI</span>
-            <span class="hidden sm:block text-white/70 text-xs">Kalkulator Waris</span>
+            <span class="hidden sm:block text-white/70 text-xs" data-t="Kalkulator Waris Islam">Kalkulator Waris Islam</span>
           </div>
         </a>
+        <div class="lang-switch" role="group" data-tl="Pilih bahasa" aria-label="Pilih bahasa">
+          <button type="button" class="lang-btn active" data-lang="id" onclick="setLang('id')">ID</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar" onclick="setLang('ar')">العربية</button>
+        </div>
       </div>
     </div>
   </header>
@@ -323,28 +408,28 @@
                     <path d="m15 10 5 5-5 5" />
                   </svg>
                 </div>
-                <h3 class="font-heading text-xl font-bold text-white">Data Pewaris</h3>
+                <h3 class="font-heading text-xl font-bold text-white" data-t="Data Pewaris">Data Pewaris</h3>
               </div>
-              <p class="text-white/70 text-sm">Isi informasi harta &amp; susunan ahli waris</p>
+              <p class="text-white/70 text-sm" data-t="Isi informasi harta &amp; susunan ahli waris">Isi informasi harta &amp; susunan ahli waris</p>
             </div>
 
             <div class="p-4 sm:p-6 space-y-5">
 
               <!-- Harta -->
               <div>
-                <label class="block text-xs font-bold text-pai-800 mb-1.5 uppercase tracking-wide">💰 Total Harta
+                <label class="block text-xs font-bold text-pai-800 mb-1.5 uppercase tracking-wide" data-t="💰 Total Harta Warisan">💰 Total Harta
                   Warisan</label>
 
-                <div class="grid grid-cols-3 gap-2 mb-3" role="group" aria-label="Pilih mata uang">
+                <div class="grid grid-cols-3 gap-2 mb-3" role="group" aria-label="Pilih mata uang" data-tl="Pilih mata uang">
                   <button type="button" class="cur-btn active" data-cur="IDR"
-                    onclick="setCurrency('IDR')">IDR<small>Rupiah</small></button>
+                    onclick="setCurrency('IDR')">IDR<small data-t="Rupiah">Rupiah</small></button>
                   <button type="button" class="cur-btn" data-cur="USD"
-                    onclick="setCurrency('USD')">US$<small>Dollar</small></button>
+                    onclick="setCurrency('USD')">US$<small data-t="Dollar">Dollar</small></button>
                   <button type="button" class="cur-btn" data-cur="EUR"
-                    onclick="setCurrency('EUR')">€<small>Euro</small></button>
+                    onclick="setCurrency('EUR')">€<small data-t="Euro">Euro</small></button>
                 </div>
 
-                <div class="relative">
+                <div class="relative" dir="ltr">
                   <span id="hartaSymbol"
                     class="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm font-semibold">Rp</span>
                   <input type="text" id="hartaWarisan" inputmode="numeric" autocomplete="off"
@@ -352,15 +437,15 @@
                     class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:outline-none focus:border-pai-500 focus:ring-2 focus:ring-pai-100 transition-all text-gray-800">
                 </div>
                 <p id="konversiInput" class="hidden text-sm font-bold text-emerald-700 mt-2"></p>
-                <p class="text-xs text-gray-400 mt-1">Harta bersih setelah hutang &amp; biaya pemakaman</p>
+                <p class="text-xs text-gray-400 mt-1" data-t="Harta bersih setelah hutang &amp; biaya pemakaman">Harta bersih setelah hutang &amp; biaya pemakaman</p>
 
                 <!-- Kurs realtime -->
                 <div class="mt-3 rounded-2xl border border-pai-100 bg-pai-50 p-3.5">
                   <div class="flex items-center justify-between gap-2 mb-2">
                     <p class="text-xs font-bold text-pai-700 uppercase tracking-wide flex items-center gap-2">
-                      <span id="kursDot" class="dot-live dot-load"></span> Kurs Terhadap Rupiah
+                      <span id="kursDot" class="dot-live dot-load"></span> <span data-t="Kurs Terhadap Rupiah">Kurs Terhadap Rupiah</span>
                     </p>
-                    <button type="button" onclick="fetchKurs(true)" title="Perbarui kurs"
+                    <button type="button" onclick="fetchKurs(true)" title="Perbarui kurs" data-tt="Perbarui kurs"
                       class="text-pai-600 hover:text-pai-800 p-1 rounded-lg hover:bg-white transition-colors">
                       <svg id="kursRefreshIcon" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
@@ -372,41 +457,41 @@
                   </div>
                   <div class="space-y-1 text-sm">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-gray-600">1 USD (Dollar)</span>
-                      <span id="kursUSD" class="font-bold text-pai-800">memuat…</span>
+                      <span class="text-gray-600" data-t="1 USD (Dollar)">1 USD (Dollar)</span>
+                      <span id="kursUSD" class="font-bold text-pai-800" data-t="memuat…">memuat…</span>
                     </div>
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-gray-600">1 EUR (Euro)</span>
-                      <span id="kursEUR" class="font-bold text-pai-800">memuat…</span>
+                      <span class="text-gray-600" data-t="1 EUR (Euro)">1 EUR (Euro)</span>
+                      <span id="kursEUR" class="font-bold text-pai-800" data-t="memuat…">memuat…</span>
                     </div>
                   </div>
-                  <p id="kursInfo" class="text-[11px] text-gray-500 mt-2 leading-snug">Mengambil kurs terbaru…</p>
+                  <p id="kursInfo" class="text-[11px] text-gray-500 mt-2 leading-snug" data-t="Mengambil kurs terbaru…">Mengambil kurs terbaru…</p>
                 </div>
               </div>
 
               <div class="border-t border-dashed border-gray-200"></div>
-              <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">👥 Susunan Ahli Waris</p>
+              <p class="text-xs font-bold text-gray-500 uppercase tracking-wider" data-t="👥 Susunan Ahli Waris">👥 Susunan Ahli Waris</p>
 
               <!-- Pasangan -->
               <div>
-                <label class="block text-xs font-semibold text-gray-700 mb-1.5">Pasangan Pewaris</label>
+                <label class="block text-xs font-semibold text-gray-700 mb-1.5" data-t="Pasangan Pewaris">Pasangan Pewaris</label>
                 <select id="pasangan"
                   class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:outline-none focus:border-pai-500 focus:ring-2 focus:ring-pai-100 transition-all text-gray-800 bg-white">
-                  <option value="tidak_ada">— Tidak Ada —</option>
-                  <option value="suami">Suami / Duda (Pewaris wanita)</option>
-                  <option value="istri">Istri / Janda (Pewaris pria)</option>
+                  <option value="tidak_ada" data-t="— Tidak Ada —">— Tidak Ada —</option>
+                  <option value="suami" data-t="Suami / Duda (Pewaris wanita)">Suami / Duda (Pewaris wanita)</option>
+                  <option value="istri" data-t="Istri / Janda (Pewaris pria)">Istri / Janda (Pewaris pria)</option>
                 </select>
               </div>
 
               <!-- Anak -->
               <div class="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-gray-700 mb-1.5">Anak Laki-laki</label>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1.5" data-t="Anak Laki-laki">Anak Laki-laki</label>
                   <input type="number" id="jumlahAnakLaki" min="0" value="0"
                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:outline-none focus:border-pai-500 focus:ring-2 focus:ring-pai-100 transition-all text-gray-800">
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-gray-700 mb-1.5">Anak Perempuan</label>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1.5" data-t="Anak Perempuan">Anak Perempuan</label>
                   <input type="number" id="jumlahAnakPerempuan" min="0" value="0"
                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:outline-none focus:border-pai-500 focus:ring-2 focus:ring-pai-100 transition-all text-gray-800">
                 </div>
@@ -415,19 +500,19 @@
               <!-- Orang Tua -->
               <div class="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-gray-700 mb-1.5">Ayah Kandung</label>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1.5" data-t="Ayah Kandung">Ayah Kandung</label>
                   <select id="statusAyah"
                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:outline-none focus:border-pai-500 focus:ring-2 focus:ring-pai-100 transition-all text-gray-800 bg-white">
-                    <option value="tidak_ada">Tidak Ada</option>
-                    <option value="ada">Masih Hidup</option>
+                    <option value="tidak_ada" data-t="Tidak Ada">Tidak Ada</option>
+                    <option value="ada" data-t="Masih Hidup">Masih Hidup</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-gray-700 mb-1.5">Ibu Kandung</label>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1.5" data-t="Ibu Kandung">Ibu Kandung</label>
                   <select id="statusIbu"
                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:outline-none focus:border-pai-500 focus:ring-2 focus:ring-pai-100 transition-all text-gray-800 bg-white">
-                    <option value="tidak_ada">Tidak Ada</option>
-                    <option value="ada">Masih Hidup</option>
+                    <option value="tidak_ada" data-t="Tidak Ada">Tidak Ada</option>
+                    <option value="ada" data-t="Masih Hidup">Masih Hidup</option>
                   </select>
                 </div>
               </div>
@@ -435,12 +520,12 @@
               <!-- Saudara Kandung -->
               <div class="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-gray-700 mb-1.5">Saudara Laki-laki Kandung</label>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1.5" data-t="Saudara Laki-laki Kandung">Saudara Laki-laki Kandung</label>
                   <input type="number" id="jumlahSaudaraLakiKandung" min="0" value="0"
                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:outline-none focus:border-pai-500 focus:ring-2 focus:ring-pai-100 transition-all text-gray-800">
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-gray-700 mb-1.5">Saudara Perempuan Kandung</label>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1.5" data-t="Saudara Perempuan Kandung">Saudara Perempuan Kandung</label>
                   <input type="number" id="jumlahSaudaraPerempuanKandung" min="0" value="0"
                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:outline-none focus:border-pai-500 focus:ring-2 focus:ring-pai-100 transition-all text-gray-800">
                 </div>
@@ -449,12 +534,12 @@
               <!-- Saudara Seibu -->
               <div class="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-gray-700 mb-1.5">Saudara Laki-laki Seibu</label>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1.5" data-t="Saudara Laki-laki Seibu">Saudara Laki-laki Seibu</label>
                   <input type="number" id="jumlahSaudaraLakiSeibu" min="0" value="0"
                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:outline-none focus:border-pai-500 focus:ring-2 focus:ring-pai-100 transition-all text-gray-800">
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-gray-700 mb-1.5">Saudara Perempuan Seibu</label>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1.5" data-t="Saudara Perempuan Seibu">Saudara Perempuan Seibu</label>
                   <input type="number" id="jumlahSaudaraPerempuanSeibu" min="0" value="0"
                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:outline-none focus:border-pai-500 focus:ring-2 focus:ring-pai-100 transition-all text-gray-800">
                 </div>
@@ -463,19 +548,19 @@
               <!-- Saudara Seayah -->
               <div class="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-gray-700 mb-1.5">Saudara Laki-laki Seayah</label>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1.5" data-t="Saudara Laki-laki Seayah">Saudara Laki-laki Seayah</label>
                   <input type="number" id="jumlahSaudaraLakiSeayah" min="0" value="0"
                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:outline-none focus:border-pai-500 focus:ring-2 focus:ring-pai-100 transition-all text-gray-800">
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-gray-700 mb-1.5">Saudara Perempuan Seayah</label>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1.5" data-t="Saudara Perempuan Seayah">Saudara Perempuan Seayah</label>
                   <input type="number" id="jumlahSaudaraPerempuanSeayah" min="0" value="0"
                     class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl text-sm focus:outline-none focus:border-pai-500 focus:ring-2 focus:ring-pai-100 transition-all text-gray-800">
                 </div>
               </div>
 
               <!-- Info -->
-              <div class="bg-pai-50 border border-pai-100 rounded-xl p-3 text-xs text-pai-700 leading-relaxed">
+              <div class="bg-pai-50 border border-pai-100 rounded-xl p-3 text-xs text-pai-700 leading-relaxed" data-th="note">
                 <strong>ℹ️ Catatan:</strong> Saudara hanya mendapat warisan jika <em>tidak ada</em> anak/cucu maupun
                 ayah kandung. Saudara kandung menghalangi saudara seayah dan seibu.
               </div>
@@ -489,12 +574,12 @@
                   <line x1="4" x2="20" y1="12" y2="12" />
                   <line x1="12" x2="12" y1="4" y2="20" />
                 </svg>
-                Hitung Pembagian Warisan
+                <span data-t="Hitung Pembagian Warisan">Hitung Pembagian Warisan</span>
               </button>
 
               <!-- Reset -->
               <button onclick="resetKalkulator()"
-                class="w-full py-2.5 border-2 border-gray-200 text-gray-500 font-semibold rounded-xl hover:border-gray-300 hover:text-gray-700 transition-all text-sm">
+                class="w-full py-2.5 border-2 border-gray-200 text-gray-500 font-semibold rounded-xl hover:border-gray-300 hover:text-gray-700 transition-all text-sm" data-t="Reset Form">
                 Reset Form
               </button>
 
@@ -512,23 +597,23 @@
               class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/10 flex items-center justify-center mb-5 sm:mb-6 text-4xl sm:text-5xl anim-float">
               ⚖️
             </div>
-            <h3 class="font-heading text-2xl font-bold text-white mb-3">Siap Menghitung</h3>
+            <h3 class="font-heading text-2xl font-bold text-white mb-3" data-t="Siap Menghitung">Siap Menghitung</h3>
             <p class="text-white/55 text-sm max-w-xs leading-relaxed">
-              Lengkapi data ahli waris, lalu tekan
-              <span class="text-white/80 font-semibold">Hitung Pembagian Warisan</span>
+              <span data-t="Lengkapi data ahli waris, lalu tekan">Lengkapi data ahli waris, lalu tekan</span>
+              <span class="text-white/80 font-semibold" data-t="Hitung Pembagian Warisan">Hitung Pembagian Warisan</span>
             </p>
             <div class="mt-6 sm:mt-8 grid grid-cols-3 gap-2 sm:gap-4 w-full max-w-sm">
               <div class="bg-white/5 rounded-xl p-3 sm:p-4 border border-white/10">
                 <p class="text-2xl mb-1">📖</p>
-                <p class="text-white/60 text-xs">QS. An-Nisa' 11</p>
+                <p class="text-white/60 text-xs" data-t="QS. An-Nisa&#x27; 11">QS. An-Nisa' 11</p>
               </div>
               <div class="bg-white/5 rounded-xl p-3 sm:p-4 border border-white/10">
                 <p class="text-2xl mb-1">⚖️</p>
-                <p class="text-white/60 text-xs">KHI Pasal 174–193</p>
+                <p class="text-white/60 text-xs" data-t="KHI Pasal 174–193">KHI Pasal 174–193</p>
               </div>
               <div class="bg-white/5 rounded-xl p-3 sm:p-4 border border-white/10">
                 <p class="text-2xl mb-1">🕌</p>
-                <p class="text-white/60 text-xs">Ilmu Faraidh</p>
+                <p class="text-white/60 text-xs" data-t="Ilmu Faraidh">Ilmu Faraidh</p>
               </div>
             </div>
           </div>
@@ -539,15 +624,14 @@
             <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-2xl">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <h4 class="font-heading text-lg font-bold text-pai-900 flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-lg bg-pai-100 flex items-center justify-center text-sm">📊</span>
-                  Hasil Perhitungan
+                  <span class="w-7 h-7 rounded-lg bg-pai-100 flex items-center justify-center text-sm">📊</span> <span data-t="Hasil Perhitungan">Hasil Perhitungan</span>
                 </h4>
                 <span id="badge-total-ahli"
                   class="text-xs font-semibold bg-pai-100 text-pai-700 px-3 py-1 rounded-full"></span>
               </div>
 
               <div class="bg-gradient-to-r from-pai-50 to-blue-50 rounded-2xl p-4 mb-5 border border-pai-100">
-                <p class="text-xs text-pai-600 font-semibold uppercase tracking-wide mb-1">Total Harta Warisan</p>
+                <p class="text-xs text-pai-600 font-semibold uppercase tracking-wide mb-1" data-t="Total Harta Warisan">Total Harta Warisan</p>
                 <p id="total-harta-display" class="font-heading text-xl sm:text-2xl font-bold text-pai-900 break-words">
                 </p>
                 <p id="total-harta-rupiah" class="hidden text-sm font-bold text-emerald-700 mt-1 break-words"></p>
@@ -558,7 +642,7 @@
               <div id="info-sisa" class="hidden mt-4 p-3 rounded-xl text-xs font-medium"></div>
 
               <div class="mt-5 p-4 bg-amber-50 border border-amber-200 rounded-xl">
-                <p class="text-amber-800 text-xs leading-relaxed font-medium">
+                <p class="text-amber-800 text-xs leading-relaxed font-medium" data-th="legal">
                   ⚠️ <strong>Catatan Hukum:</strong> Perhitungan ini merupakan estimasi berdasarkan ketentuan dasar Ilmu
                   Faraidh &amp; KHI. Harta warisan harus bersih dari hutang, wasiat (maks. 1/3), dan biaya pemakaman.
                   Untuk kepastian hukum, konsultasikan dengan Pengadilan Agama atau ulama ahli waris.
@@ -569,7 +653,7 @@
             <div id="dasar-hukum-card"
               class="hidden bg-white/10 backdrop-blur border border-white/20 rounded-3xl p-4 sm:p-6">
               <h4 class="text-white font-bold text-sm mb-4 flex items-center gap-2">
-                <span class="text-base">📜</span> Dasar Hukum yang Berlaku
+                <span class="text-base">📜</span> <span data-t="Dasar Hukum yang Berlaku">Dasar Hukum yang Berlaku</span>
               </h4>
               <div id="dasar-hukum-list" class="space-y-2"></div>
             </div>
@@ -582,114 +666,114 @@
       <div class="mt-10">
         <details class="bg-white/10 backdrop-blur border border-white/15 rounded-3xl p-4 sm:p-7">
           <summary class="font-heading text-white font-bold text-lg cursor-pointer flex items-center gap-2">
-            <span>📋</span> Referensi Bagian Waris (KHI)
+            <span>📋</span> <span data-t="Referensi Bagian Waris (KHI)">Referensi Bagian Waris (KHI)</span>
           </summary>
           <div class="overflow-x-auto mt-5">
             <table class="w-full min-w-[560px] text-sm text-left">
               <thead>
                 <tr class="border-b border-white/20">
-                  <th class="text-white/70 font-semibold pb-3 pr-4 text-xs uppercase tracking-wide">Ahli Waris</th>
-                  <th class="text-white/70 font-semibold pb-3 pr-4 text-xs uppercase tracking-wide">Kondisi</th>
-                  <th class="text-white/70 font-semibold pb-3 text-xs uppercase tracking-wide">Bagian</th>
-                  <th class="text-white/70 font-semibold pb-3 text-xs uppercase tracking-wide pl-4">Dasar</th>
+                  <th class="text-white/70 font-semibold pb-3 pr-4 text-xs uppercase tracking-wide" data-t="Ahli Waris">Ahli Waris</th>
+                  <th class="text-white/70 font-semibold pb-3 pr-4 text-xs uppercase tracking-wide" data-t="Kondisi">Kondisi</th>
+                  <th class="text-white/70 font-semibold pb-3 text-xs uppercase tracking-wide" data-t="Bagian">Bagian</th>
+                  <th class="text-white/70 font-semibold pb-3 text-xs uppercase tracking-wide pl-4" data-t="Dasar">Dasar</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-white/10">
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Suami / Duda</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Tidak ada anak/cucu</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Suami / Duda">Suami / Duda</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Tidak ada anak/cucu">Tidak ada anak/cucu</td>
                   <td class="py-2.5 text-emerald-400 font-bold">½</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 12, KHI 179</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 12, KHI 179">An-Nisa' 12, KHI 179</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Suami / Duda</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Ada anak/cucu</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Suami / Duda">Suami / Duda</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Ada anak/cucu">Ada anak/cucu</td>
                   <td class="py-2.5 text-emerald-400 font-bold">¼</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 12, KHI 179</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 12, KHI 179">An-Nisa' 12, KHI 179</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Istri / Janda</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Tidak ada anak/cucu</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Istri / Janda">Istri / Janda</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Tidak ada anak/cucu">Tidak ada anak/cucu</td>
                   <td class="py-2.5 text-emerald-400 font-bold">¼</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 12, KHI 180</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 12, KHI 180">An-Nisa' 12, KHI 180</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Istri / Janda</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Ada anak/cucu</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Istri / Janda">Istri / Janda</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Ada anak/cucu">Ada anak/cucu</td>
                   <td class="py-2.5 text-emerald-400 font-bold">⅛</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 12, KHI 180</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 12, KHI 180">An-Nisa' 12, KHI 180</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Anak Perempuan</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Sendirian, tanpa anak laki</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Anak Perempuan">Anak Perempuan</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Sendirian, tanpa anak laki">Sendirian, tanpa anak laki</td>
                   <td class="py-2.5 text-emerald-400 font-bold">½</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 11, KHI 176</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 11, KHI 176">An-Nisa' 11, KHI 176</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Anak Perempuan</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">≥2, tanpa anak laki</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Anak Perempuan">Anak Perempuan</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="≥2, tanpa anak laki">≥2, tanpa anak laki</td>
                   <td class="py-2.5 text-emerald-400 font-bold">⅔</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 11, KHI 176</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 11, KHI 176">An-Nisa' 11, KHI 176</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Anak Laki-laki</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Sendirian / bersama anak lain</td>
-                  <td class="py-2.5 text-amber-400 font-bold">Ashabah (2:1)</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 11, KHI</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Anak Laki-laki">Anak Laki-laki</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Sendirian / bersama anak lain">Sendirian / bersama anak lain</td>
+                  <td class="py-2.5 text-amber-400 font-bold" data-t="Ashabah (2:1)">Ashabah (2:1)</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 11, KHI">An-Nisa' 11, KHI</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Ayah Kandung</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Tidak ada anak/cucu</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Ayah Kandung">Ayah Kandung</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Tidak ada anak/cucu">Tidak ada anak/cucu</td>
                   <td class="py-2.5 text-emerald-400 font-bold">⅓</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 11, KHI 177</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 11, KHI 177">An-Nisa' 11, KHI 177</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Ayah Kandung</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Ada anak/cucu</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Ayah Kandung">Ayah Kandung</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Ada anak/cucu">Ada anak/cucu</td>
                   <td class="py-2.5 text-emerald-400 font-bold">⅙</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 11, KHI 177</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 11, KHI 177">An-Nisa' 11, KHI 177</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Ibu Kandung</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Tidak ada anak/cucu, tidak ada ≥2 saudara</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Ibu Kandung">Ibu Kandung</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Tidak ada anak/cucu, tidak ada ≥2 saudara">Tidak ada anak/cucu, tidak ada ≥2 saudara</td>
                   <td class="py-2.5 text-emerald-400 font-bold">⅓</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 11, KHI 178</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 11, KHI 178">An-Nisa' 11, KHI 178</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Ibu Kandung</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Ada anak/cucu atau ≥2 saudara</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Ibu Kandung">Ibu Kandung</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Ada anak/cucu atau ≥2 saudara">Ada anak/cucu atau ≥2 saudara</td>
                   <td class="py-2.5 text-emerald-400 font-bold">⅙</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 11, KHI 178</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 11, KHI 178">An-Nisa' 11, KHI 178</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Saudara Seibu (1)</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Sendirian, tanpa anak &amp; ayah</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Saudara Seibu (1)">Saudara Seibu (1)</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Sendirian, tanpa anak &amp; ayah">Sendirian, tanpa anak &amp; ayah</td>
                   <td class="py-2.5 text-emerald-400 font-bold">⅙</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 12, KHI 181</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 12, KHI 181">An-Nisa' 12, KHI 181</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Saudara Seibu (≥2)</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Tanpa anak &amp; ayah</td>
-                  <td class="py-2.5 text-emerald-400 font-bold">⅓ bersama</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 12, KHI 181</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Saudara Seibu (≥2)">Saudara Seibu (≥2)</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Tanpa anak &amp; ayah">Tanpa anak &amp; ayah</td>
+                  <td class="py-2.5 text-emerald-400 font-bold" data-t="⅓ bersama">⅓ bersama</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 12, KHI 181">An-Nisa' 12, KHI 181</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Saudara Perempuan Kandung (1)</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Sendirian, tanpa anak &amp; ayah</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Saudara Perempuan Kandung (1)">Saudara Perempuan Kandung (1)</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Sendirian, tanpa anak &amp; ayah">Sendirian, tanpa anak &amp; ayah</td>
                   <td class="py-2.5 text-emerald-400 font-bold">½</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 12, KHI 182</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 12, KHI 182">An-Nisa' 12, KHI 182</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Saudara Perempuan Kandung (≥2)</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Tanpa anak &amp; ayah</td>
-                  <td class="py-2.5 text-emerald-400 font-bold">⅔ bersama</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 12, KHI 182</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Saudara Perempuan Kandung (≥2)">Saudara Perempuan Kandung (≥2)</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Tanpa anak &amp; ayah">Tanpa anak &amp; ayah</td>
+                  <td class="py-2.5 text-emerald-400 font-bold" data-t="⅔ bersama">⅔ bersama</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 12, KHI 182">An-Nisa' 12, KHI 182</td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 pr-4 text-white/90 font-medium">Saudara Laki-laki Kandung/Seayah</td>
-                  <td class="py-2.5 pr-4 text-white/60 text-xs">Tanpa anak &amp; ayah; bersama saudara perempuan</td>
-                  <td class="py-2.5 text-amber-400 font-bold">Ashabah (2:1)</td>
-                  <td class="py-2.5 pl-4 text-white/50 text-xs">An-Nisa' 12, KHI 182</td>
+                  <td class="py-2.5 pr-4 text-white/90 font-medium" data-t="Saudara Laki-laki Kandung/Seayah">Saudara Laki-laki Kandung/Seayah</td>
+                  <td class="py-2.5 pr-4 text-white/60 text-xs" data-t="Tanpa anak &amp; ayah; bersama saudara perempuan">Tanpa anak &amp; ayah; bersama saudara perempuan</td>
+                  <td class="py-2.5 text-amber-400 font-bold" data-t="Ashabah (2:1)">Ashabah (2:1)</td>
+                  <td class="py-2.5 pl-4 text-white/50 text-xs" data-ref="An-Nisa' 12, KHI 182">An-Nisa' 12, KHI 182</td>
                 </tr>
               </tbody>
             </table>
@@ -707,10 +791,10 @@
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 mb-8">
         <div>
           <h4 class="font-heading font-bold text-lg mb-3">RAMADANI PRATAMA</h4>
-          <p class="text-white/60 text-sm leading-relaxed">Pendidikan Agama Islam, Universitas Muhammadiyah Malang</p>
+          <p class="text-white/60 text-sm leading-relaxed" data-t="Pendidikan Agama Islam, Universitas Muhammadiyah Malang">Pendidikan Agama Islam, Universitas Muhammadiyah Malang</p>
         </div>
         <div>
-          <h4 class="font-semibold text-sm mb-3">Sosial Media</h4>
+          <h4 class="font-semibold text-sm mb-3" data-t="Sosial Media">Sosial Media</h4>
           <div class="flex flex-col gap-3">
             <a href="https://instagram.com/ramadani.p_" target="_blank" rel="noopener noreferrer">
               <span
@@ -745,7 +829,451 @@
 
   <!-- ==================== JS ==================== -->
   <script>
-    /* ================= FORMAT ANGKA (titik tiap 3 digit) ================= */
+    /* ================= BAHASA (ID / EN / AR) ================= */
+    const I18N = {
+  "Kalkulator Waris Islam": {
+    "en": "Islamic Inheritance Calculator",
+    "ar": "حاسبة المواريث الإسلامية"
+  },
+  "Data Pewaris": {
+    "en": "Deceased's Details",
+    "ar": "بيانات المُوَرِّث"
+  },
+  "Isi informasi harta & susunan ahli waris": {
+    "en": "Enter the estate information and the composition of the heirs",
+    "ar": "أدخل بيانات التركة وتفاصيل الورثة"
+  },
+  "💰 Total Harta Warisan": {
+    "en": "💰 Total Estate Value",
+    "ar": "💰 إجمالي التركة"
+  },
+  "Rupiah": {
+    "en": "Rupiah",
+    "ar": "روبية"
+  },
+  "Dollar": {
+    "en": "Dollar",
+    "ar": "دولار"
+  },
+  "Euro": {
+    "en": "Euro",
+    "ar": "يورو"
+  },
+  "Harta bersih setelah hutang & biaya pemakaman": {
+    "en": "Net estate after debts and funeral expenses",
+    "ar": "صافي التركة بعد سداد الديون ونفقات التجهيز والدفن"
+  },
+  "Kurs Terhadap Rupiah": {
+    "en": "Exchange Rates to Rupiah",
+    "ar": "أسعار الصرف مقابل الروبية"
+  },
+  "1 USD (Dollar)": {
+    "en": "1 USD (US Dollar)",
+    "ar": "1 دولار أمريكي (USD)"
+  },
+  "1 EUR (Euro)": {
+    "en": "1 EUR (Euro)",
+    "ar": "1 يورو (EUR)"
+  },
+  "👥 Susunan Ahli Waris": {
+    "en": "👥 Composition of the Heirs",
+    "ar": "👥 تفاصيل الورثة"
+  },
+  "Pasangan Pewaris": {
+    "en": "Spouse of the Deceased",
+    "ar": "زوج/زوجة المُوَرِّث"
+  },
+  "— Tidak Ada —": {
+    "en": "— None —",
+    "ar": "— لا يوجد —"
+  },
+  "Suami / Duda (Pewaris wanita)": {
+    "en": "Husband (the deceased is a woman)",
+    "ar": "الزوج (المُوَرِّثة امرأة)"
+  },
+  "Istri / Janda (Pewaris pria)": {
+    "en": "Wife (the deceased is a man)",
+    "ar": "الزوجة (المُوَرِّث رجل)"
+  },
+  "Anak Laki-laki": {
+    "en": "Sons",
+    "ar": "الأبناء الذكور"
+  },
+  "Anak Perempuan": {
+    "en": "Daughters",
+    "ar": "البنات"
+  },
+  "Ayah Kandung": {
+    "en": "Father",
+    "ar": "الأب"
+  },
+  "Ibu Kandung": {
+    "en": "Mother",
+    "ar": "الأم"
+  },
+  "Tidak Ada": {
+    "en": "Not alive",
+    "ar": "متوفى"
+  },
+  "Masih Hidup": {
+    "en": "Alive",
+    "ar": "على قيد الحياة"
+  },
+  "Saudara Laki-laki Kandung": {
+    "en": "Full Brothers",
+    "ar": "الإخوة الأشقاء"
+  },
+  "Saudara Perempuan Kandung": {
+    "en": "Full Sisters",
+    "ar": "الأخوات الشقيقات"
+  },
+  "Saudara Laki-laki Seibu": {
+    "en": "Maternal Half-Brothers",
+    "ar": "الإخوة لأم"
+  },
+  "Saudara Perempuan Seibu": {
+    "en": "Maternal Half-Sisters",
+    "ar": "الأخوات لأم"
+  },
+  "Saudara Laki-laki Seayah": {
+    "en": "Paternal Half-Brothers",
+    "ar": "الإخوة لأب"
+  },
+  "Saudara Perempuan Seayah": {
+    "en": "Paternal Half-Sisters",
+    "ar": "الأخوات لأب"
+  },
+  "Hitung Pembagian Warisan": {
+    "en": "Calculate Inheritance Distribution",
+    "ar": "احتساب قسمة التركة"
+  },
+  "Reset Form": {
+    "en": "Reset Form",
+    "ar": "إعادة تعيين النموذج"
+  },
+  "Siap Menghitung": {
+    "en": "Ready to Calculate",
+    "ar": "جاهز للاحتساب"
+  },
+  "Lengkapi data ahli waris, lalu tekan": {
+    "en": "Complete the heirs' details, then press",
+    "ar": "أكمل بيانات الورثة، ثم اضغط على"
+  },
+  "QS. An-Nisa' 11": {
+    "en": "Qur'an, An-Nisā' 11",
+    "ar": "سورة النساء: 11"
+  },
+  "KHI Pasal 174–193": {
+    "en": "KHI Articles 174–193",
+    "ar": "مواد KHI 174–193"
+  },
+  "Ilmu Faraidh": {
+    "en": "ʿIlm al-Farāʾiḍ",
+    "ar": "علم الفرائض"
+  },
+  "Hasil Perhitungan": {
+    "en": "Calculation Results",
+    "ar": "نتيجة الاحتساب"
+  },
+  "Total Harta Warisan": {
+    "en": "Total Estate Value",
+    "ar": "إجمالي التركة"
+  },
+  "Dasar Hukum yang Berlaku": {
+    "en": "Applicable Legal Basis",
+    "ar": "الأسانيد الشرعية والقانونية المعمول بها"
+  },
+  "Referensi Bagian Waris (KHI)": {
+    "en": "Inheritance Share Reference (KHI)",
+    "ar": "مرجع أنصبة الورثة (KHI)"
+  },
+  "Sosial Media": {
+    "en": "Social Media",
+    "ar": "وسائل التواصل الاجتماعي"
+  },
+  "Pendidikan Agama Islam, Universitas Muhammadiyah Malang": {
+    "en": "Islamic Religious Education, Universitas Muhammadiyah Malang",
+    "ar": "التربية الدينية الإسلامية، جامعة محمدية مالانج"
+  },
+  "Perbarui kurs": {
+    "en": "Refresh exchange rates",
+    "ar": "تحديث أسعار الصرف"
+  },
+  "Pilih mata uang": {
+    "en": "Select currency",
+    "ar": "اختر العملة"
+  },
+  "Ahli Waris": {
+    "en": "Heir",
+    "ar": "الوارث"
+  },
+  "Kondisi": {
+    "en": "Condition",
+    "ar": "الحالة"
+  },
+  "Bagian": {
+    "en": "Share",
+    "ar": "النصيب"
+  },
+  "Dasar": {
+    "en": "Basis",
+    "ar": "السند"
+  },
+  "Suami / Duda": {
+    "en": "Husband / Widower",
+    "ar": "الزوج"
+  },
+  "Istri / Janda": {
+    "en": "Wife / Widow",
+    "ar": "الزوجة"
+  },
+  "Tidak ada anak/cucu": {
+    "en": "No children or grandchildren",
+    "ar": "عند عدم وجود أبناء أو أحفاد"
+  },
+  "Ada anak/cucu": {
+    "en": "Children or grandchildren present",
+    "ar": "عند وجود أبناء أو أحفاد"
+  },
+  "Sendirian, tanpa anak laki": {
+    "en": "Alone, with no son",
+    "ar": "عند الانفراد، ودون وجود ابن"
+  },
+  "≥2, tanpa anak laki": {
+    "en": "Two or more, with no son",
+    "ar": "اثنتان فأكثر، ودون وجود ابن"
+  },
+  "Sendirian / bersama anak lain": {
+    "en": "Alone / together with other children",
+    "ar": "عند الانفراد أو مع بقية الأبناء"
+  },
+  "Tidak ada anak/cucu, tidak ada ≥2 saudara": {
+    "en": "No children or grandchildren, and fewer than two siblings",
+    "ar": "عند عدم وجود أبناء أو أحفاد، وعدم وجود اثنين فأكثر من الإخوة"
+  },
+  "Ada anak/cucu atau ≥2 saudara": {
+    "en": "Children or grandchildren present, or two or more siblings",
+    "ar": "عند وجود أبناء أو أحفاد، أو اثنين فأكثر من الإخوة"
+  },
+  "Saudara Seibu (1)": {
+    "en": "Maternal Half-Sibling (1)",
+    "ar": "أخ أو أخت لأم (واحد)"
+  },
+  "Saudara Seibu (≥2)": {
+    "en": "Maternal Half-Siblings (2 or more)",
+    "ar": "الإخوة لأم (اثنان فأكثر)"
+  },
+  "Sendirian, tanpa anak & ayah": {
+    "en": "Alone, with no children or father",
+    "ar": "عند الانفراد، ودون وجود أبناء أو أب"
+  },
+  "Tanpa anak & ayah": {
+    "en": "No children or father",
+    "ar": "دون وجود أبناء أو أب"
+  },
+  "Saudara Perempuan Kandung (1)": {
+    "en": "Full Sister (1)",
+    "ar": "أخت شقيقة (واحدة)"
+  },
+  "Saudara Perempuan Kandung (≥2)": {
+    "en": "Full Sisters (2 or more)",
+    "ar": "أخوات شقيقات (اثنتان فأكثر)"
+  },
+  "Saudara Laki-laki Kandung/Seayah": {
+    "en": "Full / Paternal Brother",
+    "ar": "الأخ الشقيق أو لأب"
+  },
+  "Tanpa anak & ayah; bersama saudara perempuan": {
+    "en": "No children or father; together with sisters",
+    "ar": "دون وجود أبناء أو أب، مع وجود أخوات"
+  },
+  "Ashabah (2:1)": {
+    "en": "Residuary (2:1)",
+    "ar": "عصبة (2:1)"
+  },
+  "⅓ bersama": {
+    "en": "⅓ shared",
+    "ar": "الثلث مشتركًا"
+  },
+  "⅔ bersama": {
+    "en": "⅔ shared",
+    "ar": "الثلثان مشتركًا"
+  },
+  "Sisa (Ashabah)": {
+    "en": "Remainder (Residuary)",
+    "ar": "الباقي (تعصيبًا)"
+  },
+  "⅓ dari sisa": {
+    "en": "⅓ of the remainder",
+    "ar": "ثلث الباقي"
+  },
+  "Hadits Rasulullah": {
+    "en": "Hadith of the Messenger of Allah",
+    "ar": "حديث رسول الله ﷺ"
+  },
+  "Saudara Seibu": {
+    "en": "Maternal Half-Siblings",
+    "ar": "الإخوة لأم"
+  },
+  "laki-laki": {
+    "en": "male",
+    "ar": "ذكور"
+  },
+  "perempuan": {
+    "en": "female",
+    "ar": "إناث"
+  },
+  ", ": {
+    "en": ", ",
+    "ar": "، "
+  },
+  "{n} orang": {
+    "en": "{n}",
+    "ar": "{n}"
+  },
+  "{n} Ahli Waris": {
+    "en": "{n} Heirs",
+    "ar": "عدد الورثة: {n}"
+  },
+  "/orang": {
+    "en": "/person",
+    "ar": "/للفرد"
+  },
+  "Contoh: {x}": {
+    "en": "Example: {x}",
+    "ar": "مثال: {x}"
+  },
+  "Masukkan jumlah harta warisan terlebih dahulu!": {
+    "en": "Please enter the estate value first!",
+    "ar": "يُرجى إدخال قيمة التركة أولًا!"
+  },
+  "Perhitungan berhasil!": {
+    "en": "Calculation completed successfully!",
+    "ar": "تم الاحتساب بنجاح!"
+  },
+  "Kurs diperbarui": {
+    "en": "Exchange rates updated",
+    "ar": "تم تحديث أسعار الصرف"
+  },
+  "Gagal mengambil kurs": {
+    "en": "Failed to fetch exchange rates",
+    "ar": "تعذّر جلب أسعار الصرف"
+  },
+  "Kurs belum tersedia — menunggu data…": {
+    "en": "Exchange rate not yet available — waiting for data…",
+    "ar": "سعر الصرف غير متاح بعد — بانتظار البيانات…"
+  },
+  "kurs belum tersedia": {
+    "en": "rate not yet available",
+    "ar": "سعر الصرف غير متاح بعد"
+  },
+  "Kurs belum tersedia": {
+    "en": "Rate not yet available",
+    "ar": "سعر الصرف غير متاح بعد"
+  },
+  "Kurs: 1 {cur} = Rp {val}": {
+    "en": "Rate: 1 {cur} = Rp {val}",
+    "ar": "سعر الصرف: 1 {cur} = Rp {val}"
+  },
+  "tidak tersedia": {
+    "en": "unavailable",
+    "ar": "غير متاح"
+  },
+  "memuat…": {
+    "en": "loading…",
+    "ar": "جارٍ التحميل…"
+  },
+  "Mengambil kurs terbaru…": {
+    "en": "Fetching the latest exchange rates…",
+    "ar": "جارٍ جلب أحدث أسعار الصرف…"
+  },
+  "Dicek otomatis tiap 1 menit • terakhir {jam} • sumber: {src}": {
+    "en": "Checked automatically every minute • last check {jam} • source: {src}",
+    "ar": "يُحدَّث تلقائيًا كل دقيقة • آخر فحص {jam} • المصدر: {src}"
+  },
+  " (data per {tgl})": {
+    "en": " (data as of {tgl})",
+    "ar": " (البيانات بتاريخ {tgl})"
+  },
+  "Gagal memperbarui, memakai kurs terakhir. Coba tombol segarkan.": {
+    "en": "Update failed; using the last known rates. Try the refresh button.",
+    "ar": "تعذّر التحديث، وسيُستخدم آخر سعر معروف. جرّب زر التحديث."
+  },
+  "Kurs tidak dapat diambil. Periksa koneksi internet lalu tekan tombol segarkan.": {
+    "en": "Exchange rates could not be retrieved. Check your internet connection, then press the refresh button.",
+    "ar": "تعذّر جلب أسعار الصرف. تحقّق من اتصال الإنترنت ثم اضغط زر التحديث."
+  },
+  "Sisa harta: {x}": {
+    "en": "Remaining estate: {x}",
+    "ar": "الباقي من التركة: {x}"
+  },
+  " — Dikembalikan ke ahli waris secara proporsional (Rad) atau diserahkan ke Baitul Mal.": {
+    "en": " — Returned to the heirs proportionally (Radd) or transferred to Bayt al-Māl.",
+    "ar": " — يُردّ على الورثة بنسبة أنصبتهم (الرد) أو يُحال إلى بيت المال."
+  },
+  "note": {
+    "id": "<strong>ℹ️ Catatan:</strong> Saudara hanya mendapat warisan jika <em>tidak ada</em> anak/cucu maupun ayah kandung. Saudara kandung menghalangi saudara seayah dan seibu.",
+    "en": "<strong>ℹ️ Note:</strong> Siblings inherit only if there is <em>no</em> child or grandchild and no biological father. Full siblings exclude paternal and maternal half-siblings.",
+    "ar": "<strong>ℹ️ ملاحظة:</strong> لا يرث الإخوة إلا إذا <em>لم يوجد</em> أبناء أو أحفاد ولا أب. ويحجب الإخوة الأشقاء الإخوة لأب والإخوة لأم."
+  },
+  "legal": {
+    "id": "⚠️ <strong>Catatan Hukum:</strong> Perhitungan ini merupakan estimasi berdasarkan ketentuan dasar Ilmu Faraidh &amp; KHI. Harta warisan harus bersih dari hutang, wasiat (maks. 1/3), dan biaya pemakaman. Untuk kepastian hukum, konsultasikan dengan Pengadilan Agama atau ulama ahli waris.",
+    "en": "⚠️ <strong>Legal Note:</strong> This calculation is an estimate based on the basic provisions of the Islamic law of inheritance (Farāʾiḍ) and the Compilation of Islamic Law (KHI). The estate must be free of debts, bequests (maximum one-third), and funeral expenses. For legal certainty, please consult the Religious Court or a qualified scholar of inheritance law.",
+    "ar": "⚠️ <strong>ملاحظة قانونية:</strong> هذا الاحتساب تقديري، ومبنيٌّ على الأحكام الأساسية لعلم الفرائض ومدوّنة الأحكام الإسلامية (KHI). ويجب أن تكون التركة خالية من الديون والوصايا (بحدٍّ أقصى الثلث) ونفقات التجهيز والدفن. وللحصول على اليقين القانوني، يُرجى مراجعة المحكمة الدينية أو أحد العلماء المختصين بالمواريث."
+  },
+  "aul": {
+    "id": "⚠️ Total bagian melebihi harta — perlu dilakukan <strong>Aul</strong> (pengurangan proporsional semua bagian).",
+    "en": "⚠️ The total shares exceed the estate — <strong>ʿAwl</strong> is required (a proportional reduction of all shares).",
+    "ar": "⚠️ مجموع الأنصبة يزيد على التركة — يلزم إجراء <strong>العول</strong> (تخفيض جميع الأنصبة بنسبة متناسبة)."
+  },
+  "Pilih bahasa": {
+    "en": "Select language",
+    "ar": "اختر اللغة"
+  }
+};
+    let lang = 'id';
+    const LOC = { id: 'id-ID', en: 'en-GB', ar: 'ar-u-ca-gregory-nu-latn' };
+    const NUM = { id: { g: '.', d: ',' }, en: { g: ',', d: '.' }, ar: { g: ',', d: '.' } };
+
+    function t(k, p) {
+      const e = I18N[k];
+      let s = (e && e[lang]) || k;
+      if (p) s = s.replace(/\{(\w+)\}/g, (m, n) => (p[n] !== undefined ? p[n] : m));
+      return s;
+    }
+
+    // Angka & mata uang selalu ditulis kiri-ke-kanan, termasuk di halaman Arab
+    const ltr = s => '<bdi dir="ltr">' + s + '</bdi>';
+
+    function trDasar(d) {
+      let m;
+      if ((m = d.match(/^An-Nisa' (\d+)$/))) {
+        return lang === 'en' ? "Qur'an, An-Nisā' " + m[1] : lang === 'ar' ? 'سورة النساء، الآية ' + m[1] : d;
+      }
+      if ((m = d.match(/^KHI Pasal (\d+)$/))) {
+        return lang === 'en' ? 'KHI Article ' + m[1] : lang === 'ar' ? 'مدوّنة الأحكام الإسلامية (KHI)، المادة ' + m[1] : d;
+      }
+      return t(d);
+    }
+
+    function trRef(s) {
+      if (lang === 'id') return s;
+      return s.split(', ').map(p => {
+        let m;
+        if ((m = p.match(/^An-Nisa' (\d+)$/))) return lang === 'en' ? "An-Nisā' " + m[1] : 'النساء ' + m[1];
+        if ((m = p.match(/^KHI (\d+)$/))) return lang === 'en' ? 'KHI Art. ' + m[1] : 'KHI م. ' + m[1];
+        return p;
+      }).join(t(', '));
+    }
+
+    function heirLabel(l) {
+      let s = t(l.k);
+      if (l.det) s += ' (' + l.det.map(d => d.n + ' ' + ((lang === 'ar' && d.n === 1) ? (d.g === 'laki-laki' ? 'ذكر' : 'أنثى') : t(d.g))).join(t(', ')) + ')';
+      else if (l.n) s += ' (' + t('{n} orang', { n: l.n }) + ')';
+      return s;
+    }
+
+    /* ================= FORMAT ANGKA (pemisah ribuan sesuai bahasa) ================= */
     const CURRENCIES = {
       IDR: { symbol: 'Rp', decimals: 2 },
       USD: { symbol: 'US$', decimals: 2 },
@@ -756,7 +1284,7 @@
     const kurs = { USD: null, EUR: null, updatedAt: null, source: '', status: 'loading', checkedAt: null };
 
     function groupDigits(intStr) {
-      return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, NUM[lang].g);
     }
 
     function formatNumber(n, decimals) {
@@ -764,7 +1292,7 @@
       if (!isFinite(n)) return '0';
       const neg = n < 0;
       const parts = Math.abs(n).toFixed(decimals).split('.');
-      return (neg ? '-' : '') + groupDigits(parts[0]) + (parts[1] ? ',' + parts[1] : '');
+      return (neg ? '-' : '') + groupDigits(parts[0]) + (parts[1] ? NUM[lang].d + parts[1] : '');
     }
 
     function formatRupiah(n) {
@@ -781,36 +1309,45 @@
       return kurs[cur] ? amount * kurs[cur] : null;
     }
 
-    /* ================= INPUT HARTA (otomatis bertitik) ================= */
+    /* ================= INPUT HARTA (otomatis berpemisah ribuan) ================= */
     const hartaEl = document.getElementById('hartaWarisan');
 
     function parseHarta() {
-      const raw = hartaEl.value.replace(/\./g, '').replace(',', '.');
+      const n = NUM[lang];
+      const raw = hartaEl.value.split(n.g).join('').replace(n.d, '.');
       const v = parseFloat(raw);
       return isNaN(v) ? 0 : v;
     }
 
     function formatHartaInput() {
+      const d = NUM[lang].d;
+      const esc = d === '.' ? '\\.' : d;
+      const isSig = ch => new RegExp('[0-9' + esc + ']').test(ch);
       const caret = hartaEl.selectionStart;
-      const sigBefore = (hartaEl.value.slice(0, caret).match(/[0-9,]/g) || []).length;
+      const sigBefore = hartaEl.value.slice(0, caret).split('').filter(isSig).length;
       const allowDec = currentCurrency !== 'IDR';
-      let v = hartaEl.value.replace(/[^0-9,]/g, '');
-      if (!allowDec) v = v.replace(/,/g, '');
-      const seg = v.split(',');
+      let v = hartaEl.value.replace(new RegExp('[^0-9' + esc + ']', 'g'), '');
+      if (!allowDec) v = v.split(d).join('');
+      const seg = v.split(d);
       const intPart = seg[0].replace(/^0+(?=\d)/, '');
       const dec = (allowDec && seg.length > 1) ? seg.slice(1).join('').slice(0, 2) : null;
-      const out = groupDigits(intPart) + (dec !== null ? ',' + dec : '');
+      const out = groupDigits(intPart) + (dec !== null ? d + dec : '');
       hartaEl.value = out;
       let pos = out.length;
       if (sigBefore === 0) { pos = 0; }
       else {
         let count = 0;
         for (let k = 0; k < out.length; k++) {
-          if (/[0-9,]/.test(out[k])) count++;
+          if (isSig(out[k])) count++;
           if (count === sigBefore) { pos = k + 1; break; }
         }
       }
       try { hartaEl.setSelectionRange(pos, pos); } catch (e) { }
+    }
+
+    function updatePlaceholder() {
+      const contoh = currentCurrency === 'IDR' ? formatNumber(500000000, 0) : formatNumber(50000, 2);
+      hartaEl.placeholder = t('Contoh: {x}', { x: contoh });
     }
 
     function updateKonversiInput() {
@@ -819,7 +1356,7 @@
       if (currentCurrency === 'IDR' || v <= 0) { el.classList.add('hidden'); return; }
       const rp = toRupiah(v, currentCurrency);
       el.classList.remove('hidden');
-      el.textContent = rp === null ? 'Kurs belum tersedia — menunggu data…' : '≈ ' + formatRupiah(rp);
+      el.innerHTML = rp === null ? t('Kurs belum tersedia — menunggu data…') : '≈ ' + ltr(formatRupiah(rp));
     }
 
     hartaEl.addEventListener('input', () => {
@@ -833,10 +1370,38 @@
       document.querySelectorAll('.cur-btn').forEach(b => b.classList.toggle('active', b.dataset.cur === cur));
       document.getElementById('hartaSymbol').textContent = CURRENCIES[cur].symbol;
       hartaEl.setAttribute('inputmode', cur === 'IDR' ? 'numeric' : 'decimal');
-      hartaEl.placeholder = cur === 'IDR' ? 'Contoh: 500.000.000' : 'Contoh: 50.000,00';
+      updatePlaceholder();
       formatHartaInput();
       updateKonversiInput();
       if (lastCalc) hitungWarisan(true);
+    }
+
+    /* ================= GANTI BAHASA ================= */
+    function applyStatic() {
+      document.querySelectorAll('[data-th]').forEach(el => { el.innerHTML = t(el.dataset.th); });
+      document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+      document.querySelectorAll('[data-tt]').forEach(el => { el.title = t(el.dataset.tt); });
+      document.querySelectorAll('[data-tl]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.tl)); });
+      document.querySelectorAll('[data-ref]').forEach(el => { el.textContent = trRef(el.dataset.ref); });
+    }
+
+    function setLang(l, initial) {
+      if (!NUM[l]) l = 'id';
+      const val = initial ? 0 : parseHarta(); // dibaca dengan format bahasa lama
+      lang = l;
+      try { localStorage.setItem('kw_lang', l); } catch (e) { }
+      const root = document.documentElement;
+      root.lang = l;
+      root.dir = l === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+      applyStatic();
+      if (!initial && val > 0) {
+        hartaEl.value = formatNumber(val, (currentCurrency === 'IDR' || Number.isInteger(val)) ? 0 : 2);
+      }
+      updatePlaceholder();
+      renderKurs();
+      updateKonversiInput();
+      renderHasil();
     }
 
     /* ================= KURS REALTIME ================= */
@@ -861,20 +1426,21 @@
     function renderKurs() {
       const dot = document.getElementById('kursDot');
       dot.className = 'dot-live ' + (kurs.status === 'ok' ? 'dot-ok' : kurs.status === 'error' ? 'dot-err' : 'dot-load');
-      const kosong = kurs.status === 'error' ? 'tidak tersedia' : 'memuat…';
-      document.getElementById('kursUSD').textContent = kurs.USD ? 'Rp ' + formatNumber(kurs.USD, 2) : kosong;
-      document.getElementById('kursEUR').textContent = kurs.EUR ? 'Rp ' + formatNumber(kurs.EUR, 2) : kosong;
+      const kosong = t(kurs.status === 'error' ? 'tidak tersedia' : 'memuat…');
+      document.getElementById('kursUSD').innerHTML = kurs.USD ? ltr('Rp ' + formatNumber(kurs.USD, 2)) : kosong;
+      document.getElementById('kursEUR').innerHTML = kurs.EUR ? ltr('Rp ' + formatNumber(kurs.EUR, 2)) : kosong;
       const info = document.getElementById('kursInfo');
-      const jam = kurs.checkedAt ? kurs.checkedAt.toLocaleTimeString('id-ID') : '';
       if (kurs.status === 'ok') {
-        info.textContent = 'Dicek otomatis tiap 1 menit • terakhir ' + jam + ' • sumber: ' + kurs.source +
-          (kurs.updatedAt ? ' (data per ' + new Date(kurs.updatedAt).toLocaleDateString('id-ID') + ')' : '');
+        const jam = kurs.checkedAt ? kurs.checkedAt.toLocaleTimeString(LOC[lang]) : '';
+        let h = t('Dicek otomatis tiap 1 menit • terakhir {jam} • sumber: {src}', { jam: ltr(jam), src: ltr(kurs.source) });
+        if (kurs.updatedAt) h += t(' (data per {tgl})', { tgl: ltr(new Date(kurs.updatedAt).toLocaleDateString(LOC[lang])) });
+        info.innerHTML = h;
       } else if (kurs.status === 'error') {
         info.textContent = kurs.USD
-          ? 'Gagal memperbarui, memakai kurs terakhir. Coba tombol segarkan.'
-          : 'Kurs tidak dapat diambil. Periksa koneksi internet lalu tekan tombol segarkan.';
+          ? t('Gagal memperbarui, memakai kurs terakhir. Coba tombol segarkan.')
+          : t('Kurs tidak dapat diambil. Periksa koneksi internet lalu tekan tombol segarkan.');
       } else {
-        info.textContent = 'Mengambil kurs terbaru…';
+        info.textContent = t('Mengambil kurs terbaru…');
       }
     }
 
@@ -906,7 +1472,7 @@
       renderKurs();
       updateKonversiInput();
       if (lastCalc) renderHasil();
-      if (manual === true) showToast(ok ? 'Kurs diperbarui' : 'Gagal mengambil kurs', ok ? 'success' : 'error');
+      if (manual === true) showToast(ok ? t('Kurs diperbarui') : t('Gagal mengambil kurs'), ok ? 'success' : 'error');
     }
 
     setInterval(fetchKurs, 60000);
@@ -923,7 +1489,7 @@
       silent = silent === true;
       const hartaInput = parseHarta();
       if (!hartaInput || hartaInput <= 0) {
-        if (!silent) showToast('Masukkan jumlah harta warisan terlebih dahulu!', 'error');
+        if (!silent) showToast(t('Masukkan jumlah harta warisan terlebih dahulu!'), 'error');
         return;
       }
       const pasangan = document.getElementById('pasangan').value;
@@ -959,13 +1525,13 @@
         const fraksi = adaAnak ? 1 / 4 : 1 / 2;
         const label = adaAnak ? '¼' : '½';
         const bayar = hartaInput * fraksi;
-        addHasil('Suami / Duda', label, bayar, ["An-Nisa' 12", 'KHI Pasal 179'], 'blue');
+        addHasil({ k: 'Suami / Duda' }, label, bayar, ["An-Nisa' 12", 'KHI Pasal 179'], 'blue');
         sisa -= bayar;
       } else if (pasangan === 'istri') {
         const fraksi = adaAnak ? 1 / 8 : 1 / 4;
         const label = adaAnak ? '⅛' : '¼';
         const bayar = hartaInput * fraksi;
-        addHasil('Istri / Janda', label, bayar, ["An-Nisa' 12", 'KHI Pasal 180'], 'blue');
+        addHasil({ k: 'Istri / Janda' }, label, bayar, ["An-Nisa' 12", 'KHI Pasal 180'], 'blue');
         sisa -= bayar;
       }
 
@@ -973,7 +1539,7 @@
       if (adaAyah) {
         if (adaAnak) {
           const bayar = hartaInput * (1 / 6);
-          addHasil('Ayah Kandung', '⅙', bayar, ["An-Nisa' 11", 'KHI Pasal 177'], 'green');
+          addHasil({ k: 'Ayah Kandung' }, '⅙', bayar, ["An-Nisa' 11", 'KHI Pasal 177'], 'green');
           sisa -= bayar;
         } else { ayahIsAshabah = true; }
       }
@@ -982,16 +1548,16 @@
         const adaDuaAtauLebihSaudara = totalSaudaraSemua >= 2;
         if (adaAnak || adaDuaAtauLebihSaudara) {
           const bayar = hartaInput * (1 / 6);
-          addHasil('Ibu Kandung', '⅙', bayar, ["An-Nisa' 11", 'KHI Pasal 178'], 'green');
+          addHasil({ k: 'Ibu Kandung' }, '⅙', bayar, ["An-Nisa' 11", 'KHI Pasal 178'], 'green');
           sisa -= bayar;
         } else {
           if (adaAyah) {
             const bayar = sisa * (1 / 3);
-            addHasil('Ibu Kandung', '⅓ dari sisa', bayar, ["An-Nisa' 11", 'KHI Pasal 178'], 'green');
+            addHasil({ k: 'Ibu Kandung' }, '⅓ dari sisa', bayar, ["An-Nisa' 11", 'KHI Pasal 178'], 'green');
             sisa -= bayar;
           } else {
             const bayar = hartaInput * (1 / 3);
-            addHasil('Ibu Kandung', '⅓', bayar, ["An-Nisa' 11", 'KHI Pasal 178'], 'green');
+            addHasil({ k: 'Ibu Kandung' }, '⅓', bayar, ["An-Nisa' 11", 'KHI Pasal 178'], 'green');
             sisa -= bayar;
           }
         }
@@ -1001,10 +1567,10 @@
         if (anakLaki > 0) {
           const totalUnits = (anakLaki * 2) + anakPerempuan;
           const perUnit = sisa / totalUnits;
-          addHasil(`Anak Laki-laki (${anakLaki} orang)`, 'Ashabah (2:1)', perUnit * 2 * anakLaki,
+          addHasil({ k: 'Anak Laki-laki', n: anakLaki }, 'Ashabah (2:1)', perUnit * 2 * anakLaki,
             ["An-Nisa' 11", 'KHI Pasal 176', 'Hadits Rasulullah'], 'amber');
           if (anakPerempuan > 0) {
-            addHasil(`Anak Perempuan (${anakPerempuan} orang)`, 'Ashabah (2:1)', perUnit * anakPerempuan,
+            addHasil({ k: 'Anak Perempuan', n: anakPerempuan }, 'Ashabah (2:1)', perUnit * anakPerempuan,
               ["An-Nisa' 11", 'KHI Pasal 176'], 'pink');
           }
           sisa = 0;
@@ -1012,14 +1578,14 @@
           const fraksiTotal = anakPerempuan === 1 ? 1 / 2 : 2 / 3;
           const label = anakPerempuan === 1 ? '½' : '⅔';
           const bayar = hartaInput * fraksiTotal;
-          addHasil(`Anak Perempuan (${anakPerempuan} orang)`, label, bayar,
+          addHasil({ k: 'Anak Perempuan', n: anakPerempuan }, label, bayar,
             ["An-Nisa' 11", 'KHI Pasal 176'], 'pink');
           sisa -= bayar;
         }
       }
 
       if (ayahIsAshabah) {
-        addHasil('Ayah Kandung', 'Sisa (Ashabah)', sisa, ["An-Nisa' 11", 'KHI Pasal 177'], 'green');
+        addHasil({ k: 'Ayah Kandung' }, 'Sisa (Ashabah)', sisa, ["An-Nisa' 11", 'KHI Pasal 177'], 'green');
         sisa = 0;
       }
 
@@ -1029,26 +1595,26 @@
           const label = totalSaudaraSeibu === 1 ? '⅙' : '⅓';
           const bayar = hartaInput * fraksi;
           const nama = [];
-          if (saudaraLakiSeibu > 0) nama.push(`${saudaraLakiSeibu} laki-laki`);
-          if (saudaraPercSeibu > 0) nama.push(`${saudaraPercSeibu} perempuan`);
-          addHasil(`Saudara Seibu (${nama.join(', ')})`, label, bayar, ["An-Nisa' 12", 'KHI Pasal 181'], 'purple');
+          if (saudaraLakiSeibu > 0) nama.push({ n: saudaraLakiSeibu, g: 'laki-laki' });
+          if (saudaraPercSeibu > 0) nama.push({ n: saudaraPercSeibu, g: 'perempuan' });
+          addHasil({ k: 'Saudara Seibu', det: nama }, label, bayar, ["An-Nisa' 12", 'KHI Pasal 181'], 'purple');
           sisa -= bayar;
         }
         if (totalSaudaraKandung > 0) {
           if (saudaraLakiKandung > 0) {
             const totalUnits = (saudaraLakiKandung * 2) + saudaraPercKandung;
             const perUnit = sisa / totalUnits;
-            addHasil(`Saudara Laki-laki Kandung (${saudaraLakiKandung} orang)`, 'Ashabah (2:1)',
+            addHasil({ k: 'Saudara Laki-laki Kandung', n: saudaraLakiKandung }, 'Ashabah (2:1)',
               perUnit * 2 * saudaraLakiKandung, ["An-Nisa' 12", 'KHI Pasal 182'], 'amber');
             if (saudaraPercKandung > 0)
-              addHasil(`Saudara Perempuan Kandung (${saudaraPercKandung} orang)`, 'Ashabah (2:1)',
+              addHasil({ k: 'Saudara Perempuan Kandung', n: saudaraPercKandung }, 'Ashabah (2:1)',
                 perUnit * saudaraPercKandung, ["An-Nisa' 12", 'KHI Pasal 182'], 'pink');
             sisa = 0;
           } else {
             const fraksi = saudaraPercKandung === 1 ? 1 / 2 : 2 / 3;
             const label = saudaraPercKandung === 1 ? '½' : '⅔';
             const bayar = sisa * fraksi;
-            addHasil(`Saudara Perempuan Kandung (${saudaraPercKandung} orang)`, label, bayar,
+            addHasil({ k: 'Saudara Perempuan Kandung', n: saudaraPercKandung }, label, bayar,
               ["An-Nisa' 12", 'KHI Pasal 182'], 'pink');
             sisa -= bayar;
           }
@@ -1056,17 +1622,17 @@
           if (saudaraLakiSeayah > 0) {
             const totalUnits = (saudaraLakiSeayah * 2) + saudaraPercSeayah;
             const perUnit = sisa / totalUnits;
-            addHasil(`Saudara Laki-laki Seayah (${saudaraLakiSeayah} orang)`, 'Ashabah (2:1)',
+            addHasil({ k: 'Saudara Laki-laki Seayah', n: saudaraLakiSeayah }, 'Ashabah (2:1)',
               perUnit * 2 * saudaraLakiSeayah, ["An-Nisa' 12", 'KHI Pasal 182'], 'amber');
             if (saudaraPercSeayah > 0)
-              addHasil(`Saudara Perempuan Seayah (${saudaraPercSeayah} orang)`, 'Ashabah (2:1)',
+              addHasil({ k: 'Saudara Perempuan Seayah', n: saudaraPercSeayah }, 'Ashabah (2:1)',
                 perUnit * saudaraPercSeayah, ["An-Nisa' 12", 'KHI Pasal 182'], 'pink');
             sisa = 0;
           } else {
             const fraksi = saudaraPercSeayah === 1 ? 1 / 2 : 2 / 3;
             const label = saudaraPercSeayah === 1 ? '½' : '⅔';
             const bayar = sisa * fraksi;
-            addHasil(`Saudara Perempuan Seayah (${saudaraPercSeayah} orang)`, label, bayar,
+            addHasil({ k: 'Saudara Perempuan Seayah', n: saudaraPercSeayah }, label, bayar,
               ["An-Nisa' 12", 'KHI Pasal 182'], 'pink');
             sisa -= bayar;
           }
@@ -1082,7 +1648,7 @@
       if (dc) dc.classList.remove('hidden');
 
       if (!silent) {
-        showToast('Perhitungan berhasil!', 'success');
+        showToast(t('Perhitungan berhasil!'), 'success');
         document.getElementById('hasilWarisPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
@@ -1105,54 +1671,54 @@
         if (!asing) return '';
         const rp = toRupiah(amount, cur);
         return rp === null
-          ? '<span class="text-xs text-gray-400 block">kurs belum tersedia</span>'
-          : `<span class="text-xs font-semibold text-emerald-700 block">≈ ${formatRupiah(rp)}</span>`;
+          ? `<span class="text-xs text-gray-400 block">${t('kurs belum tersedia')}</span>`
+          : `<span class="text-xs font-semibold text-emerald-700 block">≈ ${ltr(formatRupiah(rp))}</span>`;
       };
 
-      document.getElementById('total-harta-display').textContent = formatMoney(harta, cur);
+      document.getElementById('total-harta-display').innerHTML = ltr(formatMoney(harta, cur));
       const rpTotal = document.getElementById('total-harta-rupiah');
       const kursInfo = document.getElementById('total-kurs-info');
       if (asing) {
         const rp = toRupiah(harta, cur);
-        rpTotal.textContent = rp === null ? 'Kurs belum tersedia' : '≈ ' + formatRupiah(rp);
+        rpTotal.innerHTML = rp === null ? t('Kurs belum tersedia') : '≈ ' + ltr(formatRupiah(rp));
         rpTotal.classList.remove('hidden');
-        kursInfo.textContent = kurs[cur] ? `Kurs: 1 ${cur} = Rp ${formatNumber(kurs[cur], 2)}` : '';
+        kursInfo.innerHTML = kurs[cur]
+          ? t('Kurs: 1 {cur} = Rp {val}', { cur: ltr(cur), val: ltr(formatNumber(kurs[cur], 2)) }) : '';
         kursInfo.classList.toggle('hidden', !kurs[cur]);
       } else {
         rpTotal.classList.add('hidden');
         kursInfo.classList.add('hidden');
       }
-      document.getElementById('badge-total-ahli').textContent = `${hasil.length} Ahli Waris`;
+      document.getElementById('badge-total-ahli').textContent = t('{n} Ahli Waris', { n: hasil.length });
 
       document.getElementById('detailHasil').innerHTML = hasil.map(h => {
         const c = colorMap[h.colorClass] || colorMap.blue;
-        const match = h.label.match(/\((\d+) orang\)/);
-        const jumlahOrang = match ? parseInt(match[1]) : 1;
+        const jumlahOrang = (h.label && h.label.n) || 1;
         const pctNum = h.amount / harta * 100;
-        const pct = pctNum.toFixed(1).replace('.', ',');
+        const pct = pctNum.toFixed(1).replace('.', NUM[lang].d);
         let perOrangHtml = '';
         if (jumlahOrang > 1) {
           const per = h.amount / jumlahOrang;
           const perRp = asing ? toRupiah(per, cur) : null;
-          perOrangHtml = `<span class="text-xs ${c.text} mt-0.5 block">${formatMoney(per, cur)}/orang</span>` +
-            (perRp !== null ? `<span class="text-[11px] text-emerald-700 block">≈ ${formatRupiah(perRp)}/orang</span>` : '');
+          perOrangHtml = `<span class="text-xs ${c.text} mt-0.5 block">${ltr(formatMoney(per, cur))}${t('/orang')}</span>` +
+            (perRp !== null ? `<span class="text-[11px] text-emerald-700 block">≈ ${ltr(formatRupiah(perRp))}${t('/orang')}</span>` : '');
         }
         return `<div class="${c.bg} ${c.border} border rounded-2xl p-3 sm:p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-2 min-w-0">
               <span class="text-base">${icons[h.colorClass] || '👤'}</span>
-              <span class="font-semibold text-gray-800 text-sm break-words">${h.label}</span>
+              <span class="font-semibold text-gray-800 text-sm break-words">${heirLabel(h.label)}</span>
             </div>
-            <span class="${c.badge} text-xs font-bold px-2.5 py-1 rounded-full">${h.fraksi}</span>
+            <span class="${c.badge} text-xs font-bold px-2.5 py-1 rounded-full">${t(h.fraksi)}</span>
           </div>
           <div class="flex items-end justify-between gap-3 mt-1">
             <div class="min-w-0">
-              <p class="font-heading text-base sm:text-lg font-bold break-words ${c.text}">${formatMoney(h.amount, cur)}</p>
+              <p class="font-heading text-base sm:text-lg font-bold break-words ${c.text}">${ltr(formatMoney(h.amount, cur))}</p>
               ${rpLine(h.amount)}
               ${perOrangHtml}
             </div>
             <div class="text-right flex-shrink-0">
-              <span class="text-xs text-gray-400">${pct}%</span>
+              <span class="text-xs text-gray-400">${ltr(pct + '%')}</span>
               <div class="w-20 h-1.5 bg-gray-200 rounded-full mt-1 overflow-hidden">
                 <div class="h-full rounded-full ${c.bar}" style="width:${Math.min(100, pctNum)}%"></div>
               </div>
@@ -1165,11 +1731,12 @@
       const tol = cur === 'IDR' ? 1 : 0.01;
       if (sisa > tol) {
         infoSisa.className = 'mt-4 p-3 rounded-xl text-xs font-medium bg-amber-50 border border-amber-200 text-amber-800';
-        infoSisa.innerHTML = `⚠️ <strong>Sisa harta: ${formatMoney(sisa, cur)}</strong> — Dikembalikan ke ahli waris secara proporsional (Rad) atau diserahkan ke Baitul Mal.`;
+        infoSisa.innerHTML = '⚠️ <strong>' + t('Sisa harta: {x}', { x: ltr(formatMoney(sisa, cur)) }) + '</strong>' +
+          t(' — Dikembalikan ke ahli waris secara proporsional (Rad) atau diserahkan ke Baitul Mal.');
         infoSisa.classList.remove('hidden');
       } else if (sisa < -tol) {
         infoSisa.className = 'mt-4 p-3 rounded-xl text-xs font-medium bg-red-50 border border-red-200 text-red-700';
-        infoSisa.innerHTML = '⚠️ Total bagian melebihi harta — perlu dilakukan <strong>Aul</strong> (pengurangan proporsional semua bagian).';
+        infoSisa.innerHTML = t('aul');
         infoSisa.classList.remove('hidden');
       } else {
         infoSisa.classList.add('hidden');
@@ -1179,7 +1746,7 @@
       if (dasarEl) {
         dasarEl.innerHTML = dasarHukum.map(d =>
           `<div class="flex items-center gap-2 text-white/80 text-xs">
-            <span class="w-4 h-4 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0">✓</span>${d}
+            <span class="w-4 h-4 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0">✓</span>${trDasar(d)}
           </div>`).join('');
       }
     }
@@ -1207,6 +1774,9 @@
     }
 
     lucide.createIcons();
+    let savedLang = 'id';
+    try { savedLang = localStorage.getItem('kw_lang') || 'id'; } catch (e) { }
+    setLang(savedLang, true);
     fetchKurs();
   </script>
 
